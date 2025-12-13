@@ -30,7 +30,7 @@ Fokus sistem adalah **absensi masuk (check-in)** untuk menjaga konsistensi dan k
 | `latitude_kantor` | Decimal(10,8) | Koordinat Latitude Sekolah |
 | `longitude_kantor` | Decimal(11,8) | Koordinat Longitude Sekolah |
 | `radius_km` | Decimal(5,2) | Radius absensi (contoh: 0.05 = 50 meter) |
-| `jam_masuk` | Time | Batas waktu masuk |
+| `jam_masuk` | Time | Batas waktu masuk (contoh: 07:30:00) |
 
 ---
 
@@ -53,7 +53,7 @@ Fokus sistem adalah **absensi masuk (check-in)** untuk menjaga konsistensi dan k
 | Column | Type | Notes |
 | :--- | :--- | :--- |
 | `id` | BigInt | Primary Key |
-| `nama_kelas` | String | Nama kelas |
+| `nama_kelas` | String | Nama kelas (contoh: XII MIPA 1) |
 | `slug` | String | Identifier URL-friendly |
 
 ---
@@ -68,9 +68,9 @@ Fokus sistem adalah **absensi masuk (check-in)** untuk menjaga konsistensi dan k
 | `email` | String | Unique |
 | `password` | String | Hash |
 | `role` | Enum | `'guru'`, `'siswa'` |
-| `nisn_nip` | String | Nomor Induk |
-| `kelas_id` | BigInt | FK ke `kelas.id` |
-| `foto_profil` | String | Nullable |
+| `nisn_nip` | String | Nomor Induk (Unique) NIP untuk guru NISN untuk siswa login |
+| `kelas_id` | BigInt | FK ke `kelas.id` (Nullable untuk Guru) |
+| `foto_profil` | String | Path foto profil (Nullable) |
 
 ---
 
@@ -85,12 +85,12 @@ Fokus sistem adalah **absensi masuk (check-in)** untuk menjaga konsistensi dan k
 | `jam_masuk` | Time | Waktu absensi |
 | `latitude_masuk` | Decimal | Lokasi siswa |
 | `longitude_masuk` | Decimal | Lokasi siswa |
-| `foto_masuk` | String | Bukti foto |
+| `foto_masuk` | String | Path foto bukti kehadiran |
 | `status` | Enum | Hadir/Izin/Sakit/Alpa |
 | `terlambat` | Boolean | Status telat |
-| `menit_keterlambatan` | Integer | Durasi telat |
-| `catatan` | Text | Izin/Sakit |
-| `bukti_izin` | String | Surat izin |
+| `menit_keterlambatan` | Integer | Durasi keterlambatan (menit) |
+| `catatan` | Text | Keterangan izin/sakit |
+| `bukti_izin` | String | Path foto surat izin/sakit |
 
 ---
 
